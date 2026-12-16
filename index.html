@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#263b78"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>Učiteľský plánovač</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="top">
+  <div><div class="eyebrow">TVÔJ ŠKOLSKÝ PREHĽAD</div><h1>Učiteľský plánovač <span>✦</span></h1><p id="todayLine">Maj svoj školský deň pod kontrolou.</p></div>
+  <div class="avatar">U</div>
+</header>
+<section class="hero">
+ <div><div class="hero-tag">DNES MÁŠ PREHĽAD</div><h2 id="heroCount">Plánuj s ľahkosťou.</h2><p>Všetky písomky, úlohy a projekty na jednom mieste.</p></div>
+ <div class="hero-art">✎<span>✦</span></div>
+</section>
+<nav class="tabs"><button class="tab active" data-tab="plan">Prehľad</button><button class="tab" data-tab="add">＋ Pridať</button><button class="tab" data-tab="settings">Nastavenia</button></nav>
+<main>
+<section id="planView" class="view">
+ <div class="section-head"><div><div class="eyebrow dark">TVOJ ROZVRH</div><h2>Naplánované</h2></div><span class="count" id="totalCount">0 položiek</span></div>
+ <div class="filters"><button class="filter active" data-filter="all">Všetko</button><button class="filter" data-filter="Písomka">Písomky</button><button class="filter" data-filter="Úloha">Úlohy</button><button class="filter" data-filter="Prebrať učivo">Učivo</button><button class="filter" data-filter="Projekt">Projekty</button></div>
+ <div id="entries" class="entries"></div>
+ <div id="empty" class="empty"><div class="empty-icon">✦</div><h3>Zatiaľ máš voľný plán</h3><p>Pridaj prvú písomku, úlohu, učivo alebo projekt.</p><button class="primary" id="emptyAdd">＋ Pridať položku</button></div>
+</section>
+<section id="addView" class="view hidden">
+ <div class="section-head"><div><div class="eyebrow dark">NOVÁ UDALOSŤ</div><h2>Čo plánuješ?</h2></div></div>
+ <form id="entryForm" class="form-card">
+  <label>Typ udalosti</label><div class="kind-grid">
+   <button type="button" class="kind selected" data-kind="Písomka"><span>📝</span>Písomka</button>
+   <button type="button" class="kind" data-kind="Úloha"><span>📚</span>Úloha</button>
+   <button type="button" class="kind" data-kind="Prebrať učivo"><span>💡</span>Prebrať učivo</button>
+   <button type="button" class="kind" data-kind="Projekt"><span>🎨</span>Projekt</button>
+  </div>
+  <input type="hidden" id="kind" value="Písomka">
+  <label for="title">Krátky názov alebo popis</label><input id="title" maxlength="90" placeholder="Napr. Počítačové siete" required>
+  <div class="two-col"><div><label for="schoolClass">Trieda</label><select id="schoolClass"></select></div><div><label for="subject">Predmet</label><select id="subject"><option>INF</option><option>TCH</option></select></div></div>
+  <label for="date">Dátum</label><input id="date" type="date" required>
+  <label for="note">Poznámka (nepovinné)</label><textarea id="note" rows="2" placeholder="Doplňujúce informácie…"></textarea>
+  <button class="primary wide" type="submit">Uložiť do plánovača <span>→</span></button>
+  <p class="fine">V tejto ukážke sa položky ukladajú v tomto zariadení.</p>
+ </form>
+</section>
+<section id="settingsView" class="view hidden">
+ <div class="section-head"><div><div class="eyebrow dark">PREFERENCIE</div><h2>Nastavenia</h2></div></div>
+ <div class="setting-card"><div class="setting-icon">🔔</div><div class="setting-copy"><b>Ranná pripomienka</b><p>Preferovaný čas upozornenia</p></div><input id="reminderTime" type="time" value="07:00"></div>
+ <div class="setting-card"><div class="setting-icon">📲</div><div class="setting-copy"><b>Povolenie upozornení</b><p>Požiadať zariadenie o povolenie</p></div><button id="notifyBtn" class="secondary">Povoliť</button></div>
+ <div class="setting-card"><div class="setting-icon">🗓️</div><div class="setting-copy"><b>Apple Kalendár</b><p>Export udalosti do kalendára</p></div><span class="soon">Export</span></div>
+ <div class="info"><b>Dôležité k synchronizácii</b><p>Toto je prvá inštalovateľná ukážka. Zatiaľ ukladá údaje lokálne v zariadení. Na spoločné dáta medzi iPhonom a Macom a spoľahlivé ranné push upozornenia treba pripojiť cloud a push službu.</p></div>
+</section>
+</main>
+<footer>UČITEĽSKÝ PLÁNOVAČ <span>VYTVORENÉ PRE TVOJ ŠKOLSKÝ DEŇ ✦</span></footer>
+</div><div id="cloudStatus" style="font-size:10px;color:#9298aa;text-align:center;padding:8px 0">Pripravuje sa synchronizácia…</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script>
+</body></html>

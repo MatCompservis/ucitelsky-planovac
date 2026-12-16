@@ -1,0 +1,9 @@
+{
+  "name": "Učiteľský plánovač",
+  "short_name": "Plánovač",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbfbfe",
+  "theme_color": "#263b78",
+  "icons": []
+}
